@@ -2,9 +2,13 @@
 
 Toshkentning haqiqiy ko‘chalarida erkin yuriladigan bepul 3D o‘yin. Kobalt, Jentra, Malibu, Spark, Matiz yoki Damas haydaysiz, istalgan ko‘chaga burilasiz, mashinadan tushib odamlar bilan gaplashasiz, taksi va yetkazib berish ishlarini qilasiz, garajda tyuning qilasiz.
 
-**O‘ynash: https://firdavs0444.github.io/shox-kocha/**
+**O‘ynash: https://shox-kocha.vercel.app/**
 
 Telefonda ham, kompyuterda ham brauzerda ochiladi. Telefonda o‘yin gorizontal turadi.
+
+**Android ilovasi: [Shox-Kocha.apk](https://github.com/Firdavs0444/shox-kocha/raw/main/Shox-Kocha.apk)** (28 MB, Android 7 va undan yangi). Yuklab olib, faylni bosing; telefon so‘rasa, noma’lum manbadan o‘rnatishga ruxsat bering.
+
+**iPhone:** havolani Safari’da oching, Ulashish tugmasini bosib, «На экран “Домой”» ni tanlang. O‘yin bosh ekranda belgi bo‘lib turadi va butun ekranda ochiladi.
 
 ![Shox ko‘cha](rasm.jpg)
 
