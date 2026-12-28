@@ -1,0 +1,32 @@
+{
+ "$schema": "https://openapi.vercel.sh/vercel.json",
+ "headers": [
+  {
+   "source": "/(m|tx|fx|daraxt|osmon|odam|s)/(.*)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/(game.js|bake.json)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=31536000, immutable"
+    }
+   ]
+  },
+  {
+   "source": "/(yuk.webp|rasm.jpg|belgi-192.png|belgi-512.png)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "public, max-age=86400"
+    }
+   ]
+  }
+ ]
+}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Shox ko‘cha</title>
 <meta name="description" content="Toshkentning haqiqiy ko‘chalarida yuriladigan bepul 3D o‘yin. Kobalt, Jentra, Malibu, Spark, Matiz yoki Damas haydaysiz.">
-<meta property="og:type" content="website"><meta property="og:title" content="Shox ko‘cha"><meta property="og:description" content="Toshkentning haqiqiy ko‘chalarida yuriladigan bepul 3D o‘yin. Kobalt, Jentra, Malibu, Spark, Matiz yoki Damas haydaysiz."><meta property="og:url" content="https://firdavs0444.github.io/shox-kocha/"><meta property="og:image" content="https://firdavs0444.github.io/shox-kocha/rasm.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="192x192" href="belgi-192.png"><link rel="apple-touch-icon" href="belgi-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Shox ko‘cha">
+<meta property="og:type" content="website"><meta property="og:title" content="Shox ko‘cha"><meta property="og:description" content="Toshkentning haqiqiy ko‘chalarida yuriladigan bepul 3D o‘yin. Kobalt, Jentra, Malibu, Spark, Matiz yoki Damas haydaysiz."><meta property="og:url" content="https://shox-kocha.vercel.app/"><meta property="og:image" content="https://shox-kocha.vercel.app/rasm.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="belgi-192.png"><link rel="apple-touch-icon" href="belgi-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Shox ko‘cha">
 <link rel="preload" as="image" href="yuk.webp">
-<link rel="preload" as="script" href="game.js?v=7783946d">
+<link rel="preload" as="script" href="game.js?v=047ed25b">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05070a">
 <style>
@@ -119,6 +119,7 @@ details{grid-column:1/-1}summary{cursor:pointer;color:var(--dim);font-size:17px}
 /* nomer yozish uchun tugmalar */
 .kb,.nm{flex:none}.kb{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.kb button{height:33px;border-radius:6px;background:rgba(236,233,226,.10);font-size:17px;font-weight:600}.kb button:active{background:rgba(236,233,226,.3)}.kb .w2{grid-column:span 2;font-size:15px}.nm{height:44px;border-radius:8px;background:#e6e1d6;color:#15181a;display:grid;place-items:center;font:700 25px/1 'Barlow Condensed',system-ui;letter-spacing:.04em;white-space:pre}
 
+#uyga{z-index:6}#uyga p{color:var(--txt);font-size:17px;text-align:left;max-width:none}#uyga .big{grid-column:1/-1;margin-top:6px}
 </style>
 </head>
 <body>
@@ -194,6 +195,7 @@ return S})();
 
 <div id="mapw" class="scr"><canvas id="bmap"></canvas><div class="mtop"><button class="rb" id="mclose" aria-label="Yopish"><svg><use href="#i-x"/></svg></button><span id="mhint">Boradigan joyingizga bosing</span></div><div class="mbot"><div id="mwhere"></div><button class="big go" id="mgo">Yo‘l ko‘rsat</button><button class="big" id="mclr">O‘chirish</button></div><p class="osm">Ko‘chalar: © OpenStreetMap mualliflari</p></div>
 
+<div id="uyga" class="scr mid"><div class="box"><h2>To‘liq ekranda o‘ynash</h2><p id="uy0" hidden>Avval havolani Safari’da oching.</p><p>1. Brauzerning <b>Ulashish</b> tugmasini bosing.</p><p>2. <b>На экран «Домой»</b> (Add to Home Screen) ni tanlang.</p><p>3. Bosh ekrandagi <b>Shox ko‘cha</b> belgisidan kiring.</p><button class="big go" id="uyok">Tushunarli</button></div></div>
 <div id="pause" class="scr mid"><div class="box"><h2>Pauza</h2><button class="big go" id="resume">Davom etish</button><button class="big" id="pmap">Xarita</button><button class="big" id="pvaz">Vazifalar</button><button class="big" id="pstop">Vazifani to‘xtatish</button><button class="big" id="resc">Mashinani yo‘lga qo‘yish</button><button class="big" id="pgar">Garaj</button><button class="big" id="pset">Sozlamalar</button><button class="big" id="quit">Bosh menyu</button></div></div>
 
 <div id="set" class="scr full"><div class="bar"><button class="rb" id="back" aria-label="Orqaga"><svg><use href="#i-back"/></svg></button><h2>Sozlamalar</h2></div>
@@ -224,6 +226,7 @@ return S})();
 /* O'yin fayllarini yuklash. Avval zarurlari: shahar, yo'ldagi mashinalar, odamlar va tanlangan mashina.
    Boshqa mashinalar orqa fonda, ovoz va musiqa kerak bo'lganda keladi. */
 (()=>{
+const VR={"yuk.webp":"94c385","bake.json":"542560","odam/5.webp":"532d72","odam/3.webp":"353cf2","odam/9.webp":"ae3d7e","odam/0.webp":"35ce35","odam/6.webp":"8daf23","odam/odamlar.json":"8c8f35","odam/7.webp":"fcb414","odam/4.webp":"abf370","odam/13.webp":"ddbaa6","odam/12.webp":"49d91a","odam/1.webp":"854c84","odam/10.webp":"004daa","odam/11.webp":"6e8883","odam/8.webp":"834890","odam/2.webp":"0ea5c0","m/gentra.json":"9a7de0","m/matiz.json":"1d419a","m/gentra-hi.json":"abd16e","m/damas-hi.json":"f5311c","m/spark.json":"be206e","m/malibu2-hi.json":"99c7c7","m/cobalt.json":"98e42b","m/cobalt-hi.json":"dfe5b8","m/matiz-hi.json":"9a602a","m/malibu2.json":"e0589b","m/damas.json":"84dc9f","m/malibu1.json":"b83360","m/malibu1-hi.json":"231a1b","m/spark-hi.json":"50ebdf","fx/uy_m.webp":"6c8c51","fx/darvoza_c.webp":"ded09e","fx/yangi_m.webp":"150ed0","fx/panel4_m.webp":"60fca1","fx/mozaika_c.webp":"05d72b","fx/marmar_n.webp":"688ac8","fx/shisha_m.webp":"0cee4b","fx/panel4_n.webp":"d9544c","fx/marmar_c.webp":"dbf291","fx/panel9_n.webp":"7059a0","fx/panel4_c.webp":"5c34c4","fx/mehmon_n.webp":"7905b7","fx/dokon_n.webp":"b6bd1b","fx/gofr_c.webp":"72337c","fx/yangi_n.webp":"6a3408","fx/dokon_c.webp":"bbb133","fx/uy_c.webp":"07c756","fx/eski_c.webp":"f05f76","fx/dokon_m.webp":"a3c955","fx/yangi_c.webp":"5b3f34","fx/idora_c.webp":"7d4f00","fx/idora_n.webp":"7728c1","fx/uy_n.webp":"1c33a1","fx/eski_n.webp":"d9630e","fx/mehmon_m.webp":"5011b3","fx/gofr_n.webp":"3da68f","fx/idora_m.webp":"32c987","fx/gofr_m.webp":"b69700","fx/mozaika_n.webp":"e38270","fx/darvoza_n.webp":"58e90c","fx/mehmon_c.webp":"73cbcc","fx/darvoza_m.webp":"99aeb1","fx/panel9_c.webp":"97d0b3","fx/eski_m.webp":"c0282e","fx/marmar_m.webp":"88576d","fx/mozaika_m.webp":"abc8a3","fx/panel9_m.webp":"2495d5","fx/shisha_n.webp":"bc4e44","fx/shisha_c.webp":"67d4ed","daraxt/barg.webp":"0a806f","daraxt/tana_n.webp":"db0ae9","daraxt/tana_c.webp":"9aca55","tx/suvoq_n.webp":"bfab56","tx/plitka_r.webp":"d88d0f","tx/asfalt_c.webp":"bbd083","tx/ot_n.webp":"adad95","tx/asfalt_n.webp":"a5d53a","tx/plitka_c.webp":"f6e371","tx/ot_r.webp":"34a2f0","tx/asfalt_r.webp":"d8f3e4","tx/ot_c.webp":"ee3248","tx/suvoq_c.webp":"bd3f1d","tx/postloq_n.webp":"c33b02","tx/postloq_c.webp":"ac585e","tx/suvoq_r.webp":"349d0c","tx/plitka_n.webp":"a306b6","s/sfx.mp3":"a9580a","s/mc.mp3":"d91359","s/bab.wav":"193a26","s/kuy2.mp3":"6cd317","s/kuy1.mp3":"7ce77c","s/mb.mp3":"29377f","s/ma.mp3":"d26f61","s/kuy3.mp3":"be4ac4","osmon/kun.webp":"3fc67f","osmon/shom.webp":"acdebe"};
 const SIZE={"bake.json":53245,"daraxt/barg.webp":238050,"daraxt/tana_c.webp":77120,"daraxt/tana_n.webp":63268,"fx/darvoza_c.webp":39816,"fx/darvoza_m.webp":5132,"fx/darvoza_n.webp":30470,"fx/dokon_c.webp":17206,"fx/dokon_m.webp":5282,"fx/dokon_n.webp":8524,"fx/eski_c.webp":97490,"fx/eski_m.webp":4754,"fx/eski_n.webp":14932,"fx/gofr_c.webp":626,"fx/gofr_m.webp":144,"fx/gofr_n.webp":1662,"fx/idora_c.webp":90252,"fx/idora_m.webp":5382,"fx/idora_n.webp":24182,"fx/marmar_c.webp":23830,"fx/marmar_m.webp":710,"fx/marmar_n.webp":790,"fx/mehmon_c.webp":56976,"fx/mehmon_m.webp":14140,"fx/mehmon_n.webp":21072,"fx/mozaika_c.webp":131612,"fx/mozaika_m.webp":674,"fx/mozaika_n.webp":6060,"fx/panel4_c.webp":96552,"fx/panel4_m.webp":7856,"fx/panel4_n.webp":14332,"fx/panel9_c.webp":312004,"fx/panel9_m.webp":12710,"fx/panel9_n.webp":67026,"fx/shisha_c.webp":6456,"fx/shisha_m.webp":3634,"fx/shisha_n.webp":5350,"fx/uy_c.webp":35588,"fx/uy_m.webp":4998,"fx/uy_n.webp":31230,"fx/yangi_c.webp":36700,"fx/yangi_m.webp":4576,"fx/yangi_n.webp":12472,"m/cobalt-hi.json":2087092,"m/cobalt.json":942734,"m/damas-hi.json":478140,"m/damas.json":662321,"m/gentra-hi.json":2029304,"m/gentra.json":1389692,"m/malibu1-hi.json":3494536,"m/malibu1.json":1128331,"m/malibu2-hi.json":1262484,"m/malibu2.json":1125893,"m/matiz-hi.json":1097728,"m/matiz.json":1065779,"m/spark-hi.json":1956060,"m/spark.json":1025010,"odam/0.webp":48762,"odam/1.webp":260808,"odam/10.webp":155936,"odam/11.webp":180524,"odam/12.webp":172292,"odam/13.webp":44676,"odam/2.webp":165582,"odam/3.webp":163332,"odam/4.webp":52744,"odam/5.webp":49088,"odam/6.webp":42140,"odam/7.webp":39528,"odam/8.webp":177602,"odam/9.webp":156320,"odam/odamlar.json":2090736,"osmon/kun.webp":25280,"osmon/shom.webp":25606,"s/bab.wav":218156,"s/kuy1.mp3":1285530,"s/kuy2.mp3":1250055,"s/kuy3.mp3":1055495,"s/ma.mp3":191196,"s/mb.mp3":191196,"s/mc.mp3":191196,"s/sfx.mp3":326171,"tx/asfalt_c.webp":260622,"tx/asfalt_n.webp":372654,"tx/asfalt_r.webp":135696,"tx/ot_c.webp":355890,"tx/ot_n.webp":395306,"tx/ot_r.webp":150598,"tx/plitka_c.webp":203306,"tx/plitka_n.webp":150350,"tx/plitka_r.webp":31884,"tx/postloq_c.webp":109184,"tx/postloq_n.webp":183674,"tx/suvoq_c.webp":65076,"tx/suvoq_n.webp":88060,"tx/suvoq_r.webp":22094};
 const CAR={Kobalt:'cobalt',Jentra:'gentra','Malibu 1':'malibu1','Malibu 2':'malibu2',Spark:'spark',Matiz:'matiz',Damas:'damas'};
 const $=id=>document.getElementById(id),say=t=>{$('lp').textContent=t};
@@ -234,7 +237,7 @@ let got=0,total=0;
 const show=()=>{const p=Math.min(1,got/total);$('lbar').style.width=Math.round(p*55)+'%';say(`Yuklanmoqda: ${Math.min(99,Math.floor(p*100))}%`)};
 /* internet uzilib qolsa, besh marta qayta urinadi */
 async function take(path,count){for(let n=0;;n++){let mine=0;
- try{const r=await fetch(path);if(!r.ok)throw Error(r.status);const reader=r.body.getReader(),parts=[];
+ try{const r=await fetch(path+'?v='+(VR[path]||0));if(!r.ok)throw Error(r.status);const reader=r.body.getReader(),parts=[];
   for(;;){const{done,value}=await reader.read();if(done)return new Blob(parts);parts.push(value);mine+=value.length;if(count){got+=value.length;show()}}}
  catch(e){if(count)got-=mine;if(n==4)throw e;await new Promise(r=>setTimeout(r,700*2**n))}}}
 const json=async(path,count)=>JSON.parse(await(await take(path,count)).text());
@@ -249,7 +252,7 @@ Promise.all(first.map(async p=>{const name=p.slice(0,p.lastIndexOf('.'));
  else if(p=='odam/odamlar.json')people=await json(p,1);
  else if(p.startsWith('m/'))window.MODELDATA[name.slice(2)]=await json(p,1);
  else/* slice(0,undefined,tur) eski Chrome'da bo'sh fayl beradi */window.TXDATA[name]=new Blob([await take(p,1)],{type:'image/webp'})}))
-.then(()=>{const s=document.createElement('script');s.src='game.js?v=7783946d';s.onerror=uz;document.body.append(s)})
+.then(()=>{const s=document.createElement('script');s.src='game.js?v=047ed25b';s.onerror=uz;document.body.append(s)})
 .catch(uz);
 /* to'liq ekran tugmasi: brauzer ruxsat bersagina ko'rinadi */
 const full=$('full');if(full&&document.fullscreenEnabled){full.hidden=false;full.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else EKRAN.full().then(k=>{if(!k)full.hidden=true})}}
@@ -257,6 +260,8 @@ const full=$('full');if(full&&document.fullscreenEnabled){full.hidden=false;full
 
 /* do'stlarga yuborish */
 {const b=document.getElementById('ulash');if(navigator.share){b.hidden=false;b.onclick=()=>navigator.share({title:'Shox ko‘cha',url:location.href.split(/[?#]/)[0]}).catch(()=>{})}}
+/* iPhone: to'liq ekran o'rniga bosh ekranga qo'yish yo'li */
+{const u=navigator.userAgent,f=document.getElementById('full'),y=document.getElementById('uyga');if(f&&!document.fullscreenEnabled&&!navigator.standalone&&/iPhone|iPad|iPod/.test(u)){f.hidden=false;f.onclick=()=>{document.getElementById('uy0').hidden=u.includes('Safari/');y.style.display='flex'};document.getElementById('uyok').onclick=()=>{y.style.display='none'}}}
 </script>
 </body>
 </html>
