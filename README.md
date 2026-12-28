@@ -1,0 +1,32 @@
+# Shox ko‘cha
+
+Toshkentning haqiqiy ko‘chalarida erkin yuriladigan bepul 3D o‘yin. Kobalt, Jentra, Malibu, Spark, Matiz yoki Damas haydaysiz, istalgan ko‘chaga burilasiz, mashinadan tushib odamlar bilan gaplashasiz, taksi va yetkazib berish ishlarini qilasiz, garajda tyuning qilasiz.
+
+**O‘ynash: https://firdavs0444.github.io/shox-kocha/**
+
+Telefonda ham, kompyuterda ham brauzerda ochiladi. Telefonda o‘yin gorizontal turadi.
+
+![Shox ko‘cha](rasm.jpg)
+
+## Boshqaruv
+
+| | Telefon | Kompyuter |
+|---|---|---|
+| Haydash | rul, gaz va tormoz tugmalari | W A S D yoki strelkalar |
+| Qo‘l tormozi | (P) tugmasi | Probel |
+| Tushish, minish | pastdagi tugma | F |
+| Gaplashish | suhbat tugmasi | E |
+| Migalka, signal, fara | o‘ngdagi tugmalar | N, H, L |
+| Kamera, xarita, pauza | chapdagi tugmalar | C, M, P |
+
+## Papkada nima bor
+
+Bu yerda o‘yinning tayyor nusxasi turadi, hech narsa o‘rnatish kerak emas: `index.html` va `game.js` o‘yinning o‘zi, `m` mashinalar, `odam` odamlar, `tx`, `fx`, `daraxt`, `osmon` suratlar, `s` ovozlar.
+
+## Mualliflar
+
+O‘yin: GazBos jamoasi.
+
+Ko‘chalar tarmog‘i: © OpenStreetMap mualliflari (ODbL). Odamlar: Microsoft Rocketbox (MIT). Osmon suratlari: Poly Haven (CC0). Barg va po‘stloq suratlari: ez-tree (MIT). Motor ovozi: engine-sim, Ange Yaghi (MIT) egzoz yozuvi asosida. Musiqa cholg‘ulari: GeneralUser GS, S. Christian Collins.
+
+3D mashinalar (Sketchfab), yengillashtirilgan va o‘zgartirilgan: Cobalt, Jentra: uzb_rx7 (CC BY 4.0); Damas: own.guest (CC BY 4.0); Malibu 2019: Ddiaz Design (CC BY-NC-SA 4.0, tijoratsiz); Spark, Malibu 2013: Q.SARDOR; Matiz: nyranarod. Shrift: Barlow (SIL OFL).
