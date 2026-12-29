@@ -1,0 +1,23 @@
+Shox ko‘cha
+O‘yin: GazBos jamoasi.
+
+Shahar xaritasi: © OpenStreetMap mualliflari (ODbL 1.0), openstreetmap.org/copyright
+
+3D mashinalar (Sketchfab). Hammasi yengillashtirilgan, bo‘yalgan va o‘zgartirilgan:
+- Lixiang L9: MattDoesBlender, «Lixiang L9 2024» (CC BY 4.0)
+- BMW M5 F90: fvrenbld, «BMW M5 CS (F90)» (CC BY 4.0)
+- Cobalt, Jentra: uzb_rx7 (CC BY 4.0)
+- Damas: own.guest (CC BY 4.0)
+- Malibu 2019: Ddiaz Design (CC BY-NC-SA 4.0, tijoratsiz)
+- Spark, Malibu 2013: Q.SARDOR
+- Matiz: nyranarod
+
+Odamlar: Microsoft Rocketbox (MIT)
+Osmon suratlari: Poly Haven (CC0)
+Barg va po‘stloq suratlari: ez-tree (MIT)
+Motor ovozi: engine-sim, Ange Yaghi (MIT) egzoz yozuvi asosida
+Musiqa cholg‘ulari: GeneralUser GS, S. Christian Collins
+3D dvigatel: three.js (MIT)
+Shrift: Barlow (SIL OFL 1.1)
+
+Litsenziyalar: creativecommons.org/licenses/by/4.0, creativecommons.org/licenses/by-nc-sa/4.0

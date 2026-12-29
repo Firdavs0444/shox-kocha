@@ -11,7 +11,7 @@
    ]
   },
   {
-   "source": "/(game.js|bake.json)",
+   "source": "/(game.js|bake.json|shahar.bin)",
    "headers": [
     {
      "key": "Cache-Control",
