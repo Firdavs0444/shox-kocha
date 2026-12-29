@@ -1,6 +1,6 @@
 # Shox ko‘cha
 
-Toshkentning haqiqiy ko‘chalarida erkin yuriladigan bepul 3D o‘yin. Kobalt, Jentra, Malibu, Spark, Matiz yoki Damas haydaysiz, istalgan ko‘chaga burilasiz, mashinadan tushib odamlar bilan gaplashasiz, taksi va yetkazib berish ishlarini qilasiz, garajda tyuning qilasiz.
+Toshkentning haqiqiy ko‘chalarida erkin yuriladigan bepul 3D o‘yin. Kobalt, Jentra, Malibu, Spark, Matiz yoki Damas haydaysiz, istalgan ko‘chaga burilasiz, telefondan taksi buyurtmasi olasiz, salondagi monitorda navigator bilan yurasiz, mashinadan tushib odamlar bilan gaplashasiz, garajda tyuning qilasiz. Mashina urilsa, haqiqatan pachoq bo‘ladi: ustani telefondan chaqirasiz.
 
 **O‘ynash: https://shox-kocha.vercel.app/**
 
@@ -18,6 +18,9 @@ Telefonda ham, kompyuterda ham brauzerda ochiladi. Telefonda o‘yin gorizontal 
 |---|---|---|
 | Haydash | rul, gaz va tormoz tugmalari | W A S D yoki strelkalar |
 | Qo‘l tormozi | (P) tugmasi | Probel |
+| Nitro (garajda olinadi) | olov tugmasi | Shift |
+| Telefon: taksi, xarita, servis, xabarlar | telefon tugmasi | T |
+| Taksi buyurtmasini olish | «Olish» | Enter |
 | Tushish, minish | pastdagi tugma | F |
 | Gaplashish | suhbat tugmasi | E |
 | Migalka, signal, fara | o‘ngdagi tugmalar | N, H, L |
