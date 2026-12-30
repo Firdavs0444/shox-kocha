@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Shox ko‘cha: kirish</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0f10">
+<style>
+@font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(f/500.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(f/600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(f/700.woff2) format('woff2')}
+:root{color-scheme:dark;--fon:#0c0f10;--pan:#171b1d;--ln:#2a3033;--txt:#ece9e2;--dim:#9aa19f;--oq:#e6e1d6;--ol:#e3b15a;--qiz:#c9523f;--yas:#6fae7c}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--fon);color:var(--txt);font:500 18px/1.35 'Barlow Condensed',system-ui,sans-serif;min-height:100vh;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}a{color:inherit}
+h1{font-size:34px;font-weight:700;line-height:1.05;text-wrap:balance}
+.b{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 22px;border-radius:9px;background:var(--pan);box-shadow:inset 0 0 0 1px var(--ln);font-size:21px;font-weight:600;line-height:1.1;text-decoration:none;text-align:center}.b.g{background:var(--oq);color:#15181a;box-shadow:none}.b:active{transform:scale(.98)}.b:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--ol);outline-offset:2px}
+body{display:grid;place-items:center}
+main{width:min(420px,100%);display:grid;gap:14px;text-align:center}
+main p{color:var(--dim);font-size:19px;text-wrap:pretty}
+.nom{font-weight:600;color:var(--dim);font-size:17px}
+.kod{font-size:36px;font-weight:700;letter-spacing:.09em;color:var(--txt);font-variant-numeric:tabular-nums;background:var(--pan);border-radius:12px;padding:12px 8px;box-shadow:inset 0 0 0 1px var(--ln);user-select:all;-webkit-user-select:all}
+.b{margin-top:6px;min-height:60px;font-size:24px}
+</style>
+</head>
+<body>
+<main id="m"><div class="nom">Shox ko‘cha</div><h1>Bir soniya</h1></main>
+<script>
+/* Google hisobi: kirish, bulutdagi saqlov va egasining pul buyruqlari.
+   Google'ning Firebase xizmati bilan oddiy so'rovlar orqali gaplashadi, kutubxona yuklanmaydi. Sozlama bo'sh bo'lsa, hammasi o'chiq turadi.
+   Bir xil fayl o'yinda, kirish.html va egasi.html da ishlaydi. */
+(()=>{
+const C={"key":"AIzaSyAZOGGxFay97VB91z5eD_e2_Tu9_YEgo8o","db":"https://shox-kocha-default-rtdb.europe-west1.firebasedatabase.app/","cid":"106537692533-k2buamohnso9ig6pr3il1r6slgcbhesl.apps.googleusercontent.com","sayt":"https://shox-kocha.vercel.app/"},W=window,ILOVA=!!W.APK,SAYT=C.sayt,UA=navigator.userAgent,SV={'.sv':'timestamp'};
+const B=W.BULUT={bor:!!(C.key&&C.db&&C.cid&&(ILOVA||location.origin+'/'==SAYT)),SAYT,ILOVA,SV,H:null,M:null,N:null,K:null,kech:false};
+/* ---------- mayda yordamchilar ---------- */
+const ol=(k,d=null)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},qoy=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const so=async(u,o={},ms=12000)=>{const c=new AbortController,t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{cache:'no-store',...o,signal:c.signal});let j=null;try{j=await r.json()}catch{}return{s:r.status,j}}catch{return{s:0,j:null}}finally{clearTimeout(t)}};
+const K=[];{let n=2;const q=x=>(x-Math.floor(x))*4294967296|0;while(K.length<64){let p=true;for(let i=2;i*i<=n;i++)if(n%i==0){p=false;break}if(p)K.push(q(Math.cbrt(n)));n++}}
+const sha=b=>{const l=b.length,n=(l+9+63>>6)<<6,m=new Uint8Array(n),V=new DataView(m.buffer);m.set(b);m[l]=128;V.setUint32(n-4,l*8);const H=[1779033703,-1150833019,1013904242,-1521486534,1359893119,-1694144372,528734635,1541459225],w=new Int32Array(64);for(let o=0;o<n;o+=64){for(let i=0;i<16;i++)w[i]=V.getInt32(o+i*4);for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+((x>>>7|x<<25)^(x>>>18|x<<14)^x>>>3)+w[i-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^y>>>10)|0}let[a,b_,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t=h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+(e&f^~e&g)+K[i]+w[i]|0,u=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+(a&b_^a&c^b_&c)|0;h=g;g=f;f=e;e=d+t|0;d=c;c=b_;b_=a;a=t+u|0}[a,b_,c,d,e,f,g,h].forEach((v,i)=>H[i]=H[i]+v|0)}const r=new Uint8Array(32);H.forEach((v,i)=>new DataView(r.buffer).setInt32(i*4,v));return r};
+const utf=s=>new TextEncoder().encode(s),b64=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),unb=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),tasod=n=>crypto.getRandomValues(new Uint8Array(n)),izi=s=>[...sha(utf(s))].map(v=>v.toString(16).padStart(2,'0')).join('');
+/* kirish kaliti brauzerdan ilovaga ochiq yozilmaydi: kod bilan yopiladi, kod faqat o'yinchining o'z telefonida ko'rinadi */
+const yop=(kod,b)=>{let k=sha(utf('shox-kocha:'+kod));for(let i=0;i<4000;i++)k=sha(k);const o=new Uint8Array(b.length),q=new Uint8Array(34);q.set(k);for(let i=0;i<b.length;i+=32){q[32]=i>>5&255;q[33]=i>>13;const s=sha(q);for(let j=0;j<32&&i+j<b.length;j++)o[i+j]=b[i+j]^s[j]}return o};
+const HARF='ABCDEFGHJKMNPQRSTUVWXYZ23456789',kodTuz=()=>{let s='';while(s.length<10)for(const v of tasod(16))if(v<248&&s.length<10)s+=HARF[v%31];return s};
+/* satrning izi: saqlov o'zgardimi, shundan bilinadi */
+const iz=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+/* xabar: 'kirdi', 'chiqdi' */
+const T=new Set;B.on=f=>T.add(f);const ayt=(...q)=>{for(const f of T)try{f(...q)}catch(e){console.error(e)}};
+/* ---------- kirish ---------- */
+B.H=B.bor?ol('shox_hisob'):null;if(B.H&&!(B.H.r&&B.H.u))B.H=null;
+const kirit=h=>{B.H=h;qoy('shox_hisob',h);B.P=B.N=B.K=null};
+B.chiq=()=>{if(!B.H)return;B.H=B.P=B.N=B.K=null;qoy('shox_hisob',null);ayt('chiqdi')};
+let kt=null;B.token=()=>{const h=B.H;if(!h)return Promise.resolve(null);if(h.i&&h.e>Date.now()+3e5)return Promise.resolve(h.i);return kt??=(async()=>{const q=await so('https://securetoken.googleapis.com/v1/token?key='+C.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(h.r)});
+  if(q.s==200&&q.j?.id_token){h.i=q.j.id_token;h.r=q.j.refresh_token||h.r;h.e=Date.now()+q.j.expires_in*1000;if(B.H==h)qoy('shox_hisob',h);return h.i}
+  if(q.s==400&&B.H==h&&/TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN/.test(q.j?.error?.message||''))B.chiq();return null})().finally(()=>{kt=null})};
+/* Google boshqa ilova ichidagi oynada (Instagram, Telegram) kirishga ruxsat bermaydi */
+B.ichki=!ILOVA&&(/; wv\)|Instagram|FBAN|FBAV|musical_ly|BytedanceWebview/i.test(UA)||/iPhone|iPad|iPod/.test(UA)&&!/Safari\//.test(UA)&&!navigator.standalone);
+/* Google'ga himoya kodining izi (SHA-256) boradi, Firebase'ga kodning o'zi: u ikkalasini solishtiradi */
+B.google=q=>{const n=b64(tasod(18)),s=b64(tasod(12));sessionStorage.setItem('shox_g',JSON.stringify({...q,n,s}));location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:C.cid,redirect_uri:SAYT+'kirish.html',response_type:'id_token',scope:'openid email profile',nonce:izi(n),state:s,prompt:'select_account'})};
+/* ilovada kirish telefonning brauzerida bo'ladi, saytda shu oynaning o'zida */
+B.kir=y=>{if(!ILOVA){B.google({y:y||'./'});return}const h=b64(tasod(24));qoy('shox_kirish',{h,t:Date.now()});location.href=SAYT+'kirish.html?i='+h+'&p='+(W.IOS?'ios':'android')};
+/* kirish.html: Google qaytargan javob. -> {xato} | {y:'qayerga'} | {kod,p,n} */
+B.qaytdi=async f=>{let g=null;try{g=JSON.parse(sessionStorage.getItem('shox_g'))}catch{}sessionStorage.removeItem('shox_g');if(f.get('error'))return{xato:'bekor',g};const t=f.get('id_token');let p=null;try{p=JSON.parse(new TextDecoder().decode(unb(t.split('.')[1])))}catch{}
+ if(!g||!p||f.get('state')!==g.s||p.nonce!==izi(g.n)||p.aud!==C.cid)return{xato:'eski',g};
+ const q=await so('https://identitytoolkit.googleapis.com/v1/accounts:signInWithIdp?key='+C.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({postBody:'id_token='+encodeURIComponent(t)+'&providerId=google.com&nonce='+encodeURIComponent(g.n),requestUri:SAYT+'kirish.html',returnSecureToken:true,returnIdpCredential:false})},20000);
+ if(q.s!=200||!q.j?.refreshToken)return{xato:/USER_DISABLED/.test(q.j?.error?.message)?'yopiq':q.s?'server':'internet',g};
+ const h={r:q.j.refreshToken,i:q.j.idToken,e:Date.now()+q.j.expiresIn*1000,u:q.j.localId,n:String(q.j.firstName||q.j.displayName||p.given_name||p.name||'O‘yinchi').trim().slice(0,40)};
+ if(!g.i){kirit(h);return{y:g.y||'./',n:h.n}}
+ const kod=kodTuz(),x=b64(yop(kod,utf(JSON.stringify({r:h.r,u:h.u,n:h.n})))),z=await so(manzil('',{auth:h.i,print:'silent'}),{method:'PATCH',body:JSON.stringify({['navbat/'+g.i]:{u:h.u,x,t:SV}})});
+ return z.s==200||z.s==204?{kod,p:g.p,n:h.n}:{xato:z.s?'server':'internet',g}};
+/* ilova: brauzerdan qaytgan kod bilan kirishni tugatadi. -> 'ok' | 'eski' | 'xato' | 'internet' */
+let kd=null;B.tugat=k=>kd??=(async()=>{const w=ol('shox_kirish'),kod=String(k||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!w||Date.now()-w.t>6e5)return B.H?'ok':'eski';if(kod.length!=10)return'xato';
+ const q=await so(manzil('navbat/'+w.h));if(!q.s)return'internet';if(!q.j?.x)return'eski';let h=null;try{h=JSON.parse(new TextDecoder().decode(yop(kod,unb(q.j.x))))}catch{}if(!h?.r||h.u!==q.j.u)return'xato';
+ qoy('shox_kirish',null);so(manzil('navbat/'+w.h,{print:'silent'}),{method:'DELETE'});kirit({r:h.r,u:h.u,n:h.n,i:null,e:0});if(!await B.token()&&!B.H)return'eski';ayt('kirdi');return'ok'})().finally(()=>{kd=null});
+B.kutyapti=()=>{const w=ol('shox_kirish');return!!w&&Date.now()-w.t<6e5};B.bekor=()=>qoy('shox_kirish',null);
+if(B.bor&&ILOVA)W.__kirish=k=>B.tugat(k).then(r=>{ayt('kod',r)});
+/* ---------- baza ---------- */
+const manzil=(p,q={})=>C.db+p+'.json?'+Object.entries(q).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+B.ol=async(p,q,ms)=>{const t=await B.token();return t?so(manzil(p,{...q,auth:t}),{},ms):{s:0}};
+/* bir nechta joyni birga yozadi: yo hammasi yoziladi, yo hech biri */
+B.yoz=async(o,opt)=>{const t=await B.token();if(!t)return{s:0};const q=await so(manzil('',{auth:t,print:'silent'}),{method:'PATCH',body:JSON.stringify(o),...opt});q.ok=q.s==200||q.s==204;return q};
+/* vaqt bo'yicha o'sib boradigan kalit; oldingisidan albatta katta */
+B.kalit=(old='')=>{let k='b'+Date.now().toString(36).padStart(9,'0');if(old.slice(0,10)>=k)k='b'+(parseInt(old.slice(1,10),36)+1).toString(36).padStart(9,'0');return k+b64(tasod(3)).replace(/[-_]/g,'x')};
+/* ---------- saqlov ---------- */
+/* telefonning o'ziga xos sozlamalar (grafika, rul turi, ovoz) bulutga chiqmaydi */
+const KEYS=['money','garage','vaz','taksi','hamyon','xat','hikoya','uy','yhq','korgan','yangi','m5','bk','bh'],SETK=['car','plate','box','horn','jarima','time','migalka'];B.kalitmi=k=>k=='set'||KEYS.includes(k);
+B.holat=()=>{const o={};for(const k of KEYS){const v=ol('shashka_'+k);if(v!=null)o[k]=v}const s=ol('shashka_set');if(s){o.set={};for(const k of SETK)if(k in s)o.set[k]=s[k]}return JSON.stringify(o)};
+B.joyla=m=>{const o=JSON.parse(m);for(const k of KEYS)qoy('shashka_'+k,o[k]??null);qoy('shashka_set',{...ol('shashka_set',{}),...o.set})};
+const meta=(u,r,h)=>{B.M={u,r,h,t:Date.now()};qoy('shox_sinx',B.M)};
+const toza=()=>{const m=ol('shashka_money'),bosh=k=>!Object.keys(ol('shashka_'+k,{})).length;return(m==null||m===1e6)&&bosh('garage')&&bosh('vaz')};
+/* ikki saqlovdan qaysi biri kerakligi noaniq bo'lsa, o'yinchidan so'raladi */
+B.qisqa=m=>{let o={};try{o=JSON.parse(m)}catch{}return{pul:o.money??1e6,mash:o.set?.car||'Jentra',soni:Object.values(o.garage||{}).filter(g=>g?.own&&Object.keys(g.own).length).length}};
+const joriy=()=>{const q=B.qisqa(B.holat());return{pul:Math.round(q.pul),mash:q.mash}};
+/* o'yin ochilishida bir marta. N: 'yoq' hisob yo'q | 'oflayn' | 'yangi' birinchi marta | 'mos' | 'yubor' telefondagisi yangiroq | 'ol' bulutdagisi olindi | 'kech' bulutdagisi yangiroq, lekin o'yin ochilib bo'lgan | 'tanla' */
+B.boshla=()=>B.P??=(async()=>{if(!B.bor||!B.H)return B.N='yoq';const u=B.H.u,q=await B.ol('saqlov/'+u);if(q.s!=200)return B.N=B.H?'oflayn':'yoq';const c=B.K=q.j,m=B.M=ol('shox_sinx'),s=B.holat(),h=iz(s);if(!c)return B.N='yangi';
+ if(c.m===s){meta(u,c.r,h);return B.N='mos'}const men=m?.u===u;if(men&&m.r===c.r)return B.N=m.h===h?'mos':'yubor';
+ if(men&&m.h===h||!men&&toza()){if(B.kech)return B.N='kech';B.olish();return B.N='ol'}return B.N='tanla'})();
+B.olish=()=>{B.joyla(B.K.m);meta(B.H.u,B.K.r,iz(B.holat()))};
+B.qoldir=()=>{meta(B.H.u,B.K.r,'')};
+/* yangi o'yinchi: navbatdagi raqamni oladi. Raqam va saqlov birga yoziladi */
+B.royxat=async()=>{const u=B.H.u;let p=(await B.ol('oyinchi/'+u)).j;for(let k=0;k<8;k++){let id=p?.id;const o={};if(!id){const n=await B.ol('hisob');if(n.s!=200)return false;id=(n.j??1000)+1;o.hisob=id;const g=await B.ol('hammaga',{orderBy:'"$key"',limitToLast:1});if(g.s!=200)return false;const b=Object.keys(g.j||{})[0];if(b)qoy('shashka_bh',b)}
+  const s=B.holat(),q=joriy();o['saqlov/'+u]={m:s,r:1,t:SV};o['oyinchi/'+u]={id,nom:B.H.n,nk:B.H.n.toLowerCase(),...q,ochdi:p?.ochdi??SV,keldi:SV};const z=await B.yoz(o);if(z.ok){meta(u,1,iz(s));B.H.id=id;qoy('shox_hisob',B.H);return true}if(!z.s)return false;await new Promise(r=>setTimeout(r,200+Math.random()*500))}return false};
+/* -> 'ok' | 'mos' | 'internet' | 'nizo' (boshqa telefon ham yozgan) */
+let yk=null;B.yubor=opt=>yk??=(async()=>{if(!B.H||!B.M||B.M.u!==B.H.u)return'internet';const u=B.H.u,s=B.holat(),h=iz(s);if(h===B.M.h)return'mos';const r=B.M.r+1,o={['saqlov/'+u]:{m:s,r,t:SV},['oyinchi/'+u+'/keldi']:SV},q=joriy();for(const k in q)o[`oyinchi/${u}/${k}`]=q[k];const z=await B.yoz(o,opt);if(z.ok){meta(u,r,h);return'ok'}if(!z.s)return'internet';
+ const c=await B.ol('saqlov/'+u);if(c.s==200&&c.j&&c.j.r!==B.M.r){if(c.j.m===s){meta(u,c.j.r,h);return'ok'}B.K=c.j;return'nizo'}if(c.s==200&&!c.j){B.K=null;return await B.royxat()?'ok':'internet'}return'internet'})().finally(()=>{yk=null});
+B.keldi=async()=>{const u=B.H?.u;if(!u)return;const q=await B.ol('oyinchi/'+u+'/id');if(q.s==200&&q.j){B.H.id=q.j;qoy('shox_hisob',B.H);B.yoz({[`oyinchi/${u}/keldi`]:SV,[`oyinchi/${u}/nom`]:B.H.n,[`oyinchi/${u}/nk`]:B.H.n.toLowerCase()})}};
+/* egasidan kelgan pul buyruqlari: hali olinmaganlari, eskidan yangiga */
+B.buyruqlar=async(bk,bh)=>{const u=B.H?.u;if(!u)return null;const s=k=>({orderBy:'"$key"',...(k?{startAt:JSON.stringify(k+'~')}:{})}),[a,b]=await Promise.all([B.ol('buyruq/'+u,s(bk)),bh===false?null:B.ol('hammaga',s(bh))]);if(a.s!=200)return null;const L=[];for(const[q,h]of[[a.j,0],[b?.j,1]])for(const[k,v]of Object.entries(q||{}))if(v&&Number.isFinite(v.m)&&k>(h?bh||'':bk||''))L.push({k,h,...v});return L.sort((x,y)=>x.k<y.k?-1:1)};
+B.olindi=L=>{const u=B.H?.u,o={};for(const q of L)if(!q.h)o[`buyruq/${u}/${q.k}/o`]=SV;return u&&Object.keys(o).length?B.yoz(o):null};
+/* hisobni butunlay o'chirish: bazadagi hamma narsa va Google bilan bog'lanish */
+B.ochir=async()=>{const u=B.H?.u;if(!u)return false;const z=await B.yoz({['saqlov/'+u]:null,['oyinchi/'+u]:null,['buyruq/'+u]:null});if(!z.ok)return false;const t=await B.token();if(t)await so('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+C.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})});qoy('shox_sinx',null);B.M=null;B.chiq();return true};
+})();
+</script>
+<script>
+{const B=BULUT,m=document.getElementById('m'),f=new URLSearchParams(location.hash.length>1?location.hash.slice(1):location.search),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+history.replaceState(null,'',location.pathname);
+const chiz=(h,p,t='')=>{m.innerHTML=`<div class="nom">Shox ko‘cha</div><h1>${h}</h1><p>${p}</p>${t}`};
+const X={bekor:['Kirish bekor qilindi','Google akkaunti tanlanmadi.'],eski:['Qaytadan kiring','Bu oyna eskirib qolgan.'],yopiq:['Bu hisob yopilgan','Savol bo‘lsa, Instagram’da @shox_kocha.uz ga yozing.'],server:['Kirish bo‘lmadi','Birozdan keyin qayta urinib ko‘ring.'],internet:['Internet uzildi','Ulanib, qayta urinib ko‘ring.']};
+(async()=>{
+if(!B.bor){chiz('Hozircha ishlamaydi','Google hisobi tez orada ochiladi.','<a class="b g" href="./">O‘yinga qaytish</a>');return}
+const i=f.get('i');
+if(f.get('id_token')||f.get('error')){chiz('Kirilmoqda','Bir soniya kuting.');const r=await B.qaytdi(f);
+ if(r.y){chiz(`Salom, ${esc(r.n)}`,'O‘yin ochilmoqda.');location.replace(r.y);return}
+ if(r.kod){const l=r.p=='ios'?`shoxkocha://kirish/${r.kod}`:`intent://kirish/${r.kod}#Intent;scheme=shoxkocha;package=uz.gazbos.shoxkocha;end`;
+  chiz(`Tayyor, ${esc(r.n)}`,'Endi o‘yinga qayting.',`<a class="b g" id="q" href="${l}">O‘yinga qaytish</a><p>O‘yin o‘zi davom etmasa, undagi oynaga shu kodni yozing:</p><div class="kod">${r.kod.slice(0,5)}-${r.kod.slice(5)}</div>`);setTimeout(()=>{if(!document.hidden)document.getElementById('q').click()},500);return}
+ const x=X[r.xato]||X.server,g=r.g;chiz(...x,g?'<button class="b g" id="q">Qayta urinish</button>':'<a class="b g" href="./">O‘yinga qaytish</a>');if(g)document.getElementById('q').onclick=()=>B.google(g.i?{i:g.i,p:g.p}:{y:g.y});return}
+if(/^[\w-]{32}$/.test(i||'')){chiz('Google’ga o‘tilmoqda','Akkauntingizni tanlang.');B.google({i,p:f.get('p')=='ios'?'ios':'android'});return}
+chiz('Google hisobi','Kirish uchun o‘yinning bosh menyusidagi «Kirish» tugmasini bosing.','<a class="b g" href="./">O‘yinni ochish</a>')})()}
+</script>
+</body>
+</html>

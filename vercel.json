@@ -2,7 +2,28 @@
  "$schema": "https://openapi.vercel.sh/vercel.json",
  "headers": [
   {
-   "source": "/(m|tx|fx|daraxt|osmon|odam|s)/(.*)",
+   "source": "/(kirish.html|egasi.html)",
+   "headers": [
+    {
+     "key": "Cache-Control",
+     "value": "no-store"
+    },
+    {
+     "key": "X-Robots-Tag",
+     "value": "noindex"
+    },
+    {
+     "key": "Referrer-Policy",
+     "value": "no-referrer"
+    },
+    {
+     "key": "X-Frame-Options",
+     "value": "DENY"
+    }
+   ]
+  },
+  {
+   "source": "/(m|tx|fx|daraxt|osmon|odam|s|f)/(.*)",
    "headers": [
     {
      "key": "Cache-Control",

@@ -4,6 +4,8 @@ Toshkentning haqiqiy ko‘chalarida erkin yuriladigan bepul 3D o‘yin. Kobalt, 
 
 Avtomaktabda test va maydondan o‘tib prava olasiz. Tezlik, qizil chiroq, stop-chiziq va qarama-qarshi yo‘lak uchun jarima va ball yoziladi: miqdorlari O‘zbekistondagi amaldagi qoidalar bo‘yicha, 12 balldan oshsa prava olib qo‘yiladi. Xohlasangiz, sozlamalarda jarimalarni o‘chirib qo‘yasiz.
 
+Bosh menyudagi «Kirish» tugmasi bilan Google akkauntingizni ulasangiz, pulingiz, mashinalaringiz va pravangiz o‘sha hisobda saqlanadi: telefon almashsa ham yo‘qolmaydi. Ulash shart emas, o‘yin hisobsiz ham to‘liq ishlaydi. Nima saqlanishi [maxfiylik sahifasida](https://shox-kocha.vercel.app/maxfiylik.html) yozilgan.
+
 **O‘ynash: https://shox-kocha.vercel.app/**
 
 Telefonda ham, kompyuterda ham brauzerda ochiladi. Telefonda o‘yin gorizontal turadi.
@@ -30,7 +32,7 @@ Telefonda ham, kompyuterda ham brauzerda ochiladi. Telefonda o‘yin gorizontal 
 
 ## Papkada nima bor
 
-Bu yerda o‘yinning tayyor nusxasi turadi, hech narsa o‘rnatish kerak emas: `index.html` va `game.js` o‘yinning o‘zi, `shahar.bin` shahar xaritasi, `m` mashinalar, `odam` odamlar, `tx`, `fx`, `daraxt`, `osmon` suratlar, `s` ovozlar.
+Bu yerda o‘yinning tayyor nusxasi turadi, hech narsa o‘rnatish kerak emas: `index.html` va `game.js` o‘yinning o‘zi, `shahar.bin` shahar xaritasi, `m` mashinalar, `odam` odamlar, `tx`, `fx`, `daraxt`, `osmon` suratlar, `s` ovozlar. `kirish.html` Google bilan kirish sahifasi, `maxfiylik.html` maxfiylik qoidalari.
 
 ## Mualliflar
 
